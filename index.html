@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year BĂO BÈI</title>
+
+<style>
+*{
+  margin:0;padding:0;box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+body{
+  background:radial-gradient(circle at top,#0b1c3d,#000);
+  color:#fff;
+  font-family:system-ui,sans-serif;
+  overflow:hidden;
+  touch-action:manipulation;
+}
+
+/* ---------- SCREEN ---------- */
+.screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.active{display:flex}
+
+/* ---------- NEON ---------- */
+.neon{
+  font-size:clamp(32px,7vw,56px);
+  text-align:center;
+  animation:neon 2s infinite alternate;
+}
+@keyframes neon{
+  from{text-shadow:0 0 8px #ff7ad9,0 0 20px #ff4fcf}
+  to{text-shadow:0 0 15px #ffd1f0,0 0 40px #ff4fcf}
+}
+
+/* ---------- BUTTON / INPUT ---------- */
+input,button{
+  padding:14px 20px;
+  border-radius:14px;
+  border:none;
+  font-size:18px;
+}
+button{
+  background:#ff6fd8;
+  color:#fff;
+}
+
+/* ---------- HEART FLOAT ---------- */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 4s linear forwards;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-20vh);opacity:0}
+}
+
+/* ---------- BIG HEART ---------- */
+.big-heart{
+  width:180px;height:180px;
+  background:#ff5fa2;
+  clip-path:path("M90 170 C-40 80 40 -30 90 40 C140 -30 220 80 90 170");
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:38px;
+  box-shadow:0 0 25px #ff8bd8;
+}
+
+/* ---------- LETTER ---------- */
+.letter{
+  width:300px;
+  height:200px;
+  background:#fff;
+  color:#000;
+  border-radius:14px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+/* ---------- SCRATCH ---------- */
+.cover{
+  position:absolute;
+  inset:0;
+  background:#aaa;
+}
+
+/* ---------- END ---------- */
+.end{
+  font-size:clamp(42px,9vw,80px);
+  opacity:0;
+  animation:endFade 6s forwards;
+  text-shadow:0 0 20px gold,0 0 60px orange;
+}
+@keyframes endFade{
+  0%{opacity:0;transform:scale(.6)}
+  40%{opacity:1;transform:scale(1.1)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+/* ---------- MOBILE OPT ---------- */
+@media(max-width:768px){
+  .big-heart{width:160px;height:160px}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" preload="auto"
+src="https://cdn.pixabay.com/audio/2022/10/25/audio_7c9b2f5d8b.mp3"></audio>
+
+<!-- INTRO -->
+<div class="screen active" id="s0">
+  <div class="neon">A Surprise Just For You 💖</div>
+</div>
+
+<!-- PASSWORD -->
+<div class="screen" id="s1">
+  <div class="neon">🔒 ใส่รหัสผ่าน</div><br>
+  <input id="pw" type="password" placeholder="240654"><br><br>
+  <button onclick="check()">ENTER</button>
+</div>
+
+<!-- FIREWORK -->
+<div class="screen" id="s2">
+  <div class="neon">💖</div>
+</div>
+
+<!-- TEXT -->
+<div class="screen" id="s3">
+  <div id="type" class="neon"></div>
+  <p>แตะเพื่อไปต่อ</p>
+</div>
+
+<!-- HEART GAME -->
+<div class="screen" id="s4">
+  <div class="big-heart" id="charge">0%</div>
+</div>
+
+<!-- LETTER -->
+<div class="screen" id="s5">
+  <div class="letter" onclick="next()">ปีใหม่นี้หนูขอเสกให้พี่มาเป็นของข้าาาา เพี้ยง </div>
+</div>
+
+<!-- SECRET -->
+<div class="screen" id="s6">
+  <div class="letter" onclick="scratch()">555 อันนี้ของจริงละ กดดูสิ</div>
+</div>
+
+<!-- SCRATCH -->
+<div class="screen" id="s7">
+  <div class="letter" style="position:relative">
+    💌 ขอให้ปีนี้เป็นปีที่เธอเจอแต่เรื่องดี ๆ ตื่นเช้ามาไม่ง่วง งานไม่เครียด เงินไม่ขาด มือถือไม่พัง และที่สำคัญ…ขอให้มีรอยยิ้มบ่อย ๆ จนคนรอบข้างอิจฉา 😄
+ขอให้ทุกความเหนื่อยของปีที่แล้ว กลายเป็นประสบการณ์เท่ ๆ
+ทุกปัญหาคลี่คลายง่ายกว่าปอกกล้วย
+ทุกเรื่องที่หวังไว้ ค่อย ๆ เป็นจริงแบบไม่ต้องเร่ง
+ส่วนเรื่องหัวใจ…
+ถ้ายังว่าง ขอให้ว่างแบบมีเราวนอยู่ใกล้ ๆ
+ถ้าเหนื่อย ก็ขอให้มีใครสักคนทักไปกวนใจให้ยิ้มได้
+(ซึ่งก็น่าจะเดาไม่ยากว่าเป็นใคร 😜)
+สุดท้ายนี้ ขอให้ปีใหม่ของเธอเต็มไปด้วยความสุข เสียงหัวเราะ
+และถ้าวันไหนไม่มีอะไรพิเศษ อย่างน้อยก็ขอให้มีแชตเราขึ้นแจ้งเตือนบ้างก็ยังดีนะ
+
+Happy New Year ✨🎆
+ขอให้ปีนี้เป็นปีที่ดีของเธอ…และอาจจะดีขึ้นอีกนิด ถ้ามีเราอยู่ในนั้น 💫
+    <div class="cover" id="cover"></div>
+  </div>
+</div>
+
+<!-- END -->
+<div class="screen" id="s8">
+  <div class="end">✨ THE END FROM ME TO YOU ✨</div>
+</div>
+
+<script>
+let cur=0
+const bgm=document.getElementById("bgm")
+
+function show(n){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"))
+  document.getElementById("s"+n).classList.add("active")
+  cur=n
+}
+
+/* INTRO */
+setTimeout(()=>show(1),2500)
+
+/* PASSWORD */
+function check(){
+  if(pw.value==="240654"){
+    show(2)
+    fire(60)
+    setTimeout(()=>show(3),4000)
+  }
+}
+
+/* FIRE */
+function fire(n){
+  for(let i=0;i<n;i++){
+    let h=document.createElement("div")
+    h.className="heart"
+    h.textContent="💖"
+    h.style.left=Math.random()*100+"vw"
+    document.body.appendChild(h)
+    setTimeout(()=>h.remove(),4000)
+  }
+}
+
+/* TYPE */
+let text="HAPPY NEW YEAR BĂO BÈI",i=0
+const typer=setInterval(()=>{
+  if(cur===3 && i<text.length){
+    type.textContent+=text[i++]
+  }
+},120)
+document.getElementById("s3").onclick=()=>show(4)
+
+/* HEART GAME */
+let p=0
+charge.onclick=()=>{
+  p+=20
+  charge.textContent=p+"%"
+  if(p>=100){
+    fire(80)
+    show(5)
+  }
+}
+
+/* SCRATCH */
+function scratch(){
+  show(7)
+  cover.ontouchmove=cover.onmousemove=()=>{
+    cover.style.display="none"
+    final()
+  }
+}
+
+/* FINAL */
+function final(){
+  bgm.volume=0
+  bgm.play()
+  let v=0
+  const fadeIn=setInterval(()=>{
+    v+=0.05
+    bgm.volume=v
+    if(v>=1)clearInterval(fadeIn)
+  },200)
+
+  fire(120)
+  setTimeout(()=>show(8),1200)
+
+  setTimeout(()=>{
+    const fadeOut=setInterval(()=>{
+      bgm.volume-=0.05
+      if(bgm.volume<=0){
+        bgm.pause()
+        clearInterval(fadeOut)
+      }
+    },200)
+  },8000)
+}
+</script>
+
+</body>
+</html>
